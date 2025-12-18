@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Estudiantes</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Gestor de Estudiantes</h1>
+
+        <form action="{{ url_for('add') }}" method="POST" class="add-form">
+            <input type="text" name="name" placeholder="Nombre del estudiante" required>
+            <button type="submit">Añadir Estudiante</button>
+        </form>
+
+        <h2>Lista</h2>
+        <ul class="student-list">
+            {% for student in students %}
+                <li>
+                    <span>{{ student.name }} (ID: {{ student.id }})</span>
+                    <div class="actions">
+                        <a href="{{ url_for('edit', student_id=student.id) }}">Editar</a>
+                        <a href="{{ url_for('delete', student_id=student.id) }}">Eliminar</a>
+                    </div>
+                </li>
+            {% else %}
+                <li>No hay estudiantes registrados.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

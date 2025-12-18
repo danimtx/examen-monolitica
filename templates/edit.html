@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Estudiante</title>
+</head>
+<body>
+    <div>
+        <h1>Editar Estudiante</h1>
+
+        <form action="{{ url_for('edit', student_id=student.id) }}" method="POST">
+            <input type="text" name="name" value="{{ student.name }}" required>
+            <button type="submit">Actualizar</button>
+            <a href="{{ url_for('index') }}" class="cancel">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>
